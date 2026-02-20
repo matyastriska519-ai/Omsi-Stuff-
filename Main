@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMSI.stuff | Český OMSI Mod Portal</title>
+
+<style>
+:root{
+    --main:#0f2027;
+    --accent:#00e0ff;
+    --dark:#111;
+    --light:#f4f4f4;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1b1b1b);
+    background-size:400% 400%;
+    animation:bgMove 15s ease infinite;
+    color:white;
+    scroll-behavior:smooth;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+header{
+    text-align:center;
+    padding:80px 20px;
+}
+
+header h1{
+    font-size:3em;
+    text-shadow:0 0 20px var(--accent);
+}
+
+nav{
+    position:sticky;
+    top:0;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+    padding:15px;
+    text-align:center;
+    z-index:1000;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 20px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:var(--accent);
+    text-shadow:0 0 10px var(--accent);
+}
+
+section{
+    padding:80px 20px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:40px;
+    backdrop-filter:blur(15px);
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    transition:0.5s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 40px rgba(0,224,255,0.6);
+}
+
+.mods-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.mod{
+    background:rgba(0,0,0,0.5);
+    padding:20px;
+    border-radius:15px;
+    transition:0.4s;
+}
+
+.mod:hover{
+    transform:scale(1.05);
+    background:rgba(0,224,255,0.2);
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    border-radius:30px;
+    border:none;
+    background:var(--accent);
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:white;
+    transform:scale(1.1);
+}
+
+input{
+    padding:10px;
+    border-radius:10px;
+    border:none;
+    width:100%;
+    margin-bottom:20px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:rgba(0,0,0,0.7);
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:15px;
+    transition:0.5s;
+}
+
+.gallery img:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px var(--accent);
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🚌 OMSI.stuff</h1>
+<p>Český portál pro OMSI 2 mody, mapy a autobusy</p>
+</header>
+
+<nav>
+<a href="#mods">Mody</a>
+<a href="#gallery">Galerie</a>
+<a href="#news">Novinky</a>
+<a href="#contact">Kontakt</a>
+</nav>
+
+<section id="mods">
+<div class="card">
+<h2>Vyhledávání modů</h2>
+<input type="text" id="search" placeholder="Hledej autobus nebo mapu..." onkeyup="filterMods()">
+
+<div class="mods-grid" id="modsList">
+<div class="mod">
+<h3>Škoda 27Tr</h3>
+<p>Moderní český trolejbus.</p>
+<button>Stáhnout</button>
+</div>
+
+<div class="mod">
+<h3>Karosa B732</h3>
+<p>Klasická česká legenda.</p>
+<button>Stáhnout</button>
+</div>
+
+<div class="mod">
+<h3>Praha Map</h3>
+<p>Detailní mapa Prahy.</p>
+<button>Stáhnout</button>
+</div>
+
+<div class="mod">
+<h3>CityBus 12M</h3>
+<p>Městský nízkopodlažní autobus.</p>
+<button>Stáhnout</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="gallery">
+<div class="card">
+<h2>Galerie</h2>
+<div class="gallery">
+<img src="https://via.placeholder.com/400x250">
+<img src="https://via.placeholder.com/400x250">
+<img src="https://via.placeholder.com/400x250">
+<img src="https://via.placeholder.com/400x250">
+</div>
+</div>
+</section>
+
+<section id="news">
+<div class="card">
+<h2>Novinky</h2>
+<p>🚀 Nový update Karosa balíčku!</p>
+<p>🗺️ Připravujeme novou mapu Brno 2026.</p>
+</div>
+</section>
+
+<section id="contact">
+<div class="card">
+<h2>Kontakt</h2>
+<p>Email: info@omsi-stuff.cz</p>
+<p>Discord: OMSI.stuff Official</p>
+</div>
+</section>
+
+<footer>
+© 2026 OMSI.stuff | Fan projekt pro OMSI 2
+</footer>
+
+<script>
+function filterMods(){
+    let input = document.getElementById('search').value.toLowerCase();
+    let mods = document.querySelectorAll('.mod');
+
+    mods.forEach(mod=>{
+        let text = mod.innerText.toLowerCase();
+        if(text.includes(input)){
+            mod.style.display="";
+        }else{
+            mod.style.display="none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
